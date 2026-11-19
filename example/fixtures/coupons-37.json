@@ -1,0 +1,14 @@
+{
+  "method": "PATCH",
+  "path": "/api/coupons/5",
+  "status": 400,
+  "response": {
+    "id": 5,
+    "name": "coupons-37",
+    "active": false,
+    "tags": [
+      "beta2",
+      "beta"
+    ]
+  }
+}
