@@ -1,0 +1,14 @@
+{
+  "method": "PUT",
+  "path": "/api/notifications/2",
+  "status": 200,
+  "response": {
+    "id": 2,
+    "name": "notifications-08",
+    "active": true,
+    "tags": [
+      "internal",
+      "beta"
+    ]
+  }
+}
