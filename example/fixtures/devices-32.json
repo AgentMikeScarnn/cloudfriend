@@ -1,0 +1,9 @@
+{
+  "method": "DELETE",
+  "path": "/api/devices/6",
+  "status": 404,
+  "response": {
+    "deleted": true,
+    "id": 6
+  }
+}
