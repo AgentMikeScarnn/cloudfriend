@@ -1,0 +1,14 @@
+{
+  "method": "POST",
+  "path": "/api/projects/11",
+  "status": 204,
+  "response": {
+    "id": 11,
+    "name": "projects-96",
+    "active": true,
+    "tags": [
+      "internal",
+      "beta2"
+    ]
+  }
+}
