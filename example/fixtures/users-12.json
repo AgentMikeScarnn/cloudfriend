@@ -1,0 +1,14 @@
+{
+  "method": "POST",
+  "path": "/api/users/1",
+  "status": 200,
+  "response": {
+    "id": 1,
+    "name": "users-12",
+    "active": false,
+    "tags": [
+      "internal",
+      "beta2"
+    ]
+  }
+}
