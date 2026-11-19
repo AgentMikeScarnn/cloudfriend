@@ -1,14 +1,9 @@
 {
-  "method": "GET",
-  "path": "/api/reviews/9",
-  "status": 200,
+  "method": "DELETE",
+  "path": "/api/reviews/10",
+  "status": 400,
   "response": {
-    "id": 9,
-    "name": "reviews-14",
-    "active": true,
-    "tags": [
-      "internal",
-      "beta2"
-    ]
+    "deleted": true,
+    "id": 10
   }
 }
