@@ -1,0 +1,14 @@
+{
+  "method": "PATCH",
+  "path": "/api/tickets/3",
+  "status": 200,
+  "response": {
+    "id": 3,
+    "name": "tickets-93",
+    "active": true,
+    "tags": [
+      "beta",
+      "beta2"
+    ]
+  }
+}
