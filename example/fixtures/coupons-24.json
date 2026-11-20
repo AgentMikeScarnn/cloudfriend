@@ -1,0 +1,14 @@
+{
+  "method": "PUT",
+  "path": "/api/coupons/36",
+  "status": 200,
+  "response": {
+    "id": 36,
+    "name": "coupons-24",
+    "active": true,
+    "tags": [
+      "internal",
+      "alpha"
+    ]
+  }
+}
