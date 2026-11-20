@@ -1,0 +1,9 @@
+{
+  "method": "DELETE",
+  "path": "/api/messages/14",
+  "status": 200,
+  "response": {
+    "deleted": true,
+    "id": 14
+  }
+}
