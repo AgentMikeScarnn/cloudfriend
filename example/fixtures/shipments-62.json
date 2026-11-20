@@ -1,0 +1,14 @@
+{
+  "method": "POST",
+  "path": "/api/shipments/29",
+  "status": 200,
+  "response": {
+    "id": 29,
+    "name": "shipments-62",
+    "active": true,
+    "tags": [
+      "beta",
+      "gamma"
+    ]
+  }
+}
