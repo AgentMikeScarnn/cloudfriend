@@ -1,0 +1,14 @@
+{
+  "method": "PATCH",
+  "path": "/api/reviews/22",
+  "status": 201,
+  "response": {
+    "id": 22,
+    "name": "reviews-28",
+    "active": false,
+    "tags": [
+      "beta",
+      "gamma"
+    ]
+  }
+}
