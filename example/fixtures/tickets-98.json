@@ -1,0 +1,14 @@
+{
+  "method": "GET",
+  "path": "/api/tickets/24",
+  "status": 201,
+  "response": {
+    "id": 24,
+    "name": "tickets-98",
+    "active": true,
+    "tags": [
+      "alpha",
+      "gamma"
+    ]
+  }
+}
