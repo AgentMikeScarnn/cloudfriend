@@ -1,0 +1,14 @@
+{
+  "method": "PATCH",
+  "path": "/api/users/18",
+  "status": 400,
+  "response": {
+    "id": 18,
+    "name": "users-54",
+    "active": true,
+    "tags": [
+      "alpha",
+      "beta"
+    ]
+  }
+}
