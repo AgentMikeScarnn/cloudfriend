@@ -1,0 +1,14 @@
+{
+  "method": "GET",
+  "path": "/api/invoices/13",
+  "status": 200,
+  "response": {
+    "id": 13,
+    "name": "invoices-39",
+    "active": true,
+    "tags": [
+      "beta2",
+      "beta"
+    ]
+  }
+}
