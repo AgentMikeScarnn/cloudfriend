@@ -1,0 +1,14 @@
+{
+  "method": "GET",
+  "path": "/api/notifications/30",
+  "status": 200,
+  "response": {
+    "id": 30,
+    "name": "notifications-57",
+    "active": true,
+    "tags": [
+      "gamma",
+      "beta"
+    ]
+  }
+}
