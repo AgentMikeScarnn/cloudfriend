@@ -1,0 +1,14 @@
+{
+  "method": "GET",
+  "path": "/api/reviews/33",
+  "status": 201,
+  "response": {
+    "id": 33,
+    "name": "reviews-74",
+    "active": false,
+    "tags": [
+      "beta2",
+      "alpha"
+    ]
+  }
+}
