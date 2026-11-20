@@ -1,0 +1,14 @@
+{
+  "method": "PATCH",
+  "path": "/api/reports/35",
+  "status": 204,
+  "response": {
+    "id": 35,
+    "name": "reports-50",
+    "active": false,
+    "tags": [
+      "internal",
+      "alpha"
+    ]
+  }
+}
