@@ -1,0 +1,14 @@
+{
+  "method": "POST",
+  "path": "/api/reports/15",
+  "status": 200,
+  "response": {
+    "id": 15,
+    "name": "reports-70",
+    "active": true,
+    "tags": [
+      "alpha",
+      "internal"
+    ]
+  }
+}
