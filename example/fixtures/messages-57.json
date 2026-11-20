@@ -1,0 +1,14 @@
+{
+  "method": "PUT",
+  "path": "/api/messages/17",
+  "status": 200,
+  "response": {
+    "id": 17,
+    "name": "messages-57",
+    "active": false,
+    "tags": [
+      "alpha",
+      "gamma"
+    ]
+  }
+}
