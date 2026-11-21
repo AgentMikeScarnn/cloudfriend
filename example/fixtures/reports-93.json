@@ -1,0 +1,14 @@
+{
+  "method": "GET",
+  "path": "/api/reports/42",
+  "status": 200,
+  "response": {
+    "id": 42,
+    "name": "reports-93",
+    "active": true,
+    "tags": [
+      "internal",
+      "alpha"
+    ]
+  }
+}
