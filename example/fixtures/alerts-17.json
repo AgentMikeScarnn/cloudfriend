@@ -1,0 +1,14 @@
+{
+  "method": "PUT",
+  "path": "/api/alerts/44",
+  "status": 400,
+  "response": {
+    "id": 44,
+    "name": "alerts-17",
+    "active": true,
+    "tags": [
+      "beta2",
+      "internal"
+    ]
+  }
+}
