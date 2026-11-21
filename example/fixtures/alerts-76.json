@@ -1,0 +1,14 @@
+{
+  "method": "GET",
+  "path": "/api/alerts/37",
+  "status": 400,
+  "response": {
+    "id": 37,
+    "name": "alerts-76",
+    "active": false,
+    "tags": [
+      "alpha",
+      "internal"
+    ]
+  }
+}
