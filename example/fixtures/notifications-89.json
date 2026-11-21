@@ -1,0 +1,14 @@
+{
+  "method": "PATCH",
+  "path": "/api/notifications/45",
+  "status": 200,
+  "response": {
+    "id": 45,
+    "name": "notifications-89",
+    "active": false,
+    "tags": [
+      "beta",
+      "internal"
+    ]
+  }
+}
