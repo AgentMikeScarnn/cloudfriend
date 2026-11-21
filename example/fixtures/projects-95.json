@@ -1,0 +1,14 @@
+{
+  "method": "GET",
+  "path": "/api/projects/39",
+  "status": 200,
+  "response": {
+    "id": 39,
+    "name": "projects-95",
+    "active": true,
+    "tags": [
+      "gamma",
+      "beta2"
+    ]
+  }
+}
