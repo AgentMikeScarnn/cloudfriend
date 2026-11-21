@@ -1,0 +1,14 @@
+{
+  "method": "PATCH",
+  "path": "/api/plans/43",
+  "status": 201,
+  "response": {
+    "id": 43,
+    "name": "plans-28",
+    "active": true,
+    "tags": [
+      "beta2",
+      "alpha"
+    ]
+  }
+}
