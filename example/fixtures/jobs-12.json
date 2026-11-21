@@ -1,0 +1,9 @@
+{
+  "method": "DELETE",
+  "path": "/api/jobs/38",
+  "status": 422,
+  "response": {
+    "deleted": true,
+    "id": 38
+  }
+}
