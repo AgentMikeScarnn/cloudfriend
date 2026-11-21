@@ -1,0 +1,14 @@
+{
+  "method": "PUT",
+  "path": "/api/tickets/41",
+  "status": 200,
+  "response": {
+    "id": 41,
+    "name": "tickets-81",
+    "active": false,
+    "tags": [
+      "beta2",
+      "beta"
+    ]
+  }
+}
