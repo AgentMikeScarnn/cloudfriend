@@ -1,0 +1,14 @@
+{
+  "method": "PATCH",
+  "path": "/api/invoices/49",
+  "status": 200,
+  "response": {
+    "id": 49,
+    "name": "invoices-44",
+    "active": true,
+    "tags": [
+      "beta2",
+      "internal"
+    ]
+  }
+}
