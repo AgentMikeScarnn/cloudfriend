@@ -1,0 +1,14 @@
+{
+  "method": "POST",
+  "path": "/api/messages/50",
+  "status": 409,
+  "response": {
+    "id": 50,
+    "name": "messages-42",
+    "active": false,
+    "tags": [
+      "beta",
+      "gamma"
+    ]
+  }
+}
