@@ -1,0 +1,14 @@
+{
+  "method": "PUT",
+  "path": "/api/invoices/56",
+  "status": 404,
+  "response": {
+    "id": 56,
+    "name": "invoices-50",
+    "active": true,
+    "tags": [
+      "alpha",
+      "gamma"
+    ]
+  }
+}
