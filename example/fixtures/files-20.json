@@ -1,0 +1,14 @@
+{
+  "method": "PATCH",
+  "path": "/api/files/70",
+  "status": 409,
+  "response": {
+    "id": 70,
+    "name": "files-20",
+    "active": true,
+    "tags": [
+      "beta2",
+      "beta"
+    ]
+  }
+}
