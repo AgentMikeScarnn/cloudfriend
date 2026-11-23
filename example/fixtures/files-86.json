@@ -1,0 +1,14 @@
+{
+  "method": "GET",
+  "path": "/api/files/65",
+  "status": 404,
+  "response": {
+    "id": 65,
+    "name": "files-86",
+    "active": true,
+    "tags": [
+      "internal",
+      "beta2"
+    ]
+  }
+}
