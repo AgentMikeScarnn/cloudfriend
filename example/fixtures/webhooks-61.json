@@ -1,0 +1,14 @@
+{
+  "method": "PATCH",
+  "path": "/api/webhooks/67",
+  "status": 200,
+  "response": {
+    "id": 67,
+    "name": "webhooks-61",
+    "active": true,
+    "tags": [
+      "beta",
+      "beta2"
+    ]
+  }
+}
