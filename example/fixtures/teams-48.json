@@ -1,0 +1,14 @@
+{
+  "method": "PUT",
+  "path": "/api/teams/46",
+  "status": 404,
+  "response": {
+    "id": 46,
+    "name": "teams-48",
+    "active": false,
+    "tags": [
+      "gamma",
+      "internal"
+    ]
+  }
+}
