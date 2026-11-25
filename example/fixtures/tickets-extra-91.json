@@ -1,0 +1,10 @@
+{
+  "method": "POST",
+  "path": "/api/tickets/91",
+  "status": 201,
+  "response": {
+    "id": 91,
+    "name": "tickets-91",
+    "active": true
+  }
+}
