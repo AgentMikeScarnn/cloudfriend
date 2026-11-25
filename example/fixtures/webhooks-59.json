@@ -1,0 +1,14 @@
+{
+  "method": "GET",
+  "path": "/api/webhooks/79",
+  "status": 201,
+  "response": {
+    "id": 79,
+    "name": "webhooks-59",
+    "active": true,
+    "tags": [
+      "internal",
+      "gamma"
+    ]
+  }
+}
