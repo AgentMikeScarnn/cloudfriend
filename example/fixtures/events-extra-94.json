@@ -1,0 +1,10 @@
+{
+  "method": "PUT",
+  "path": "/api/events/94",
+  "status": 404,
+  "response": {
+    "id": 94,
+    "name": "events-94",
+    "active": true
+  }
+}
