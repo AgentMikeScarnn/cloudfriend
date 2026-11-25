@@ -1,0 +1,10 @@
+{
+  "method": "POST",
+  "path": "/api/teams/89",
+  "status": 422,
+  "response": {
+    "id": 89,
+    "name": "teams-89",
+    "active": true
+  }
+}
