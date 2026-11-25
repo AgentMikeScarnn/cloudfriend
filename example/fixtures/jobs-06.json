@@ -1,0 +1,14 @@
+{
+  "method": "PATCH",
+  "path": "/api/jobs/71",
+  "status": 422,
+  "response": {
+    "id": 71,
+    "name": "jobs-06",
+    "active": false,
+    "tags": [
+      "beta2",
+      "internal"
+    ]
+  }
+}
