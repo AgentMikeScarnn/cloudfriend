@@ -1,0 +1,14 @@
+{
+  "method": "PATCH",
+  "path": "/api/sessions/75",
+  "status": 201,
+  "response": {
+    "id": 75,
+    "name": "sessions-52",
+    "active": true,
+    "tags": [
+      "internal",
+      "gamma"
+    ]
+  }
+}
