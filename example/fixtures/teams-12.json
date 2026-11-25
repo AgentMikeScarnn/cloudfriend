@@ -1,0 +1,14 @@
+{
+  "method": "PATCH",
+  "path": "/api/teams/78",
+  "status": 409,
+  "response": {
+    "id": 78,
+    "name": "teams-12",
+    "active": true,
+    "tags": [
+      "alpha",
+      "beta"
+    ]
+  }
+}
