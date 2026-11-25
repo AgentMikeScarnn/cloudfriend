@@ -1,0 +1,14 @@
+{
+  "method": "POST",
+  "path": "/api/invoices/73",
+  "status": 200,
+  "response": {
+    "id": 73,
+    "name": "invoices-90",
+    "active": true,
+    "tags": [
+      "internal",
+      "beta"
+    ]
+  }
+}
