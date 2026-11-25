@@ -1,14 +1,14 @@
 {
-  "method": "PUT",
-  "path": "/api/tickets/58",
-  "status": 400,
+  "method": "GET",
+  "path": "/api/tickets/74",
+  "status": 200,
   "response": {
-    "id": 58,
+    "id": 74,
     "name": "tickets-40",
     "active": false,
     "tags": [
-      "alpha",
-      "beta2"
+      "beta2",
+      "gamma"
     ]
   }
 }
