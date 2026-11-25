@@ -1,0 +1,10 @@
+{
+  "method": "PUT",
+  "path": "/api/reports/83",
+  "status": 201,
+  "response": {
+    "id": 83,
+    "name": "reports-83",
+    "active": true
+  }
+}
