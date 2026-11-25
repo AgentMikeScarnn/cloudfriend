@@ -1,0 +1,14 @@
+{
+  "method": "PUT",
+  "path": "/api/shipments/76",
+  "status": 201,
+  "response": {
+    "id": 76,
+    "name": "shipments-12",
+    "active": false,
+    "tags": [
+      "beta",
+      "beta2"
+    ]
+  }
+}
