@@ -489,3 +489,4 @@ Made with [github-action-contributors](https://github.com/jaywcjlove/github-acti
 ## License
 
 [MIT © Kenny Wong](https://github.com/eulaerieo/friendmock/blob/master/LICENSE)
+
