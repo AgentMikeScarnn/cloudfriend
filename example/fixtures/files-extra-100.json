@@ -1,0 +1,10 @@
+{
+  "method": "PUT",
+  "path": "/api/files/100",
+  "status": 404,
+  "response": {
+    "id": 100,
+    "name": "files-100",
+    "active": true
+  }
+}
