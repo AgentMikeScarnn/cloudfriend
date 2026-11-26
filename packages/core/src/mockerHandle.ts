@@ -46,6 +46,9 @@ export function mockerHandle(param: MockerHandleOptions) {
       const rgxStr = ~mockerKey.indexOf(' ') ? ' ' : '';
       req.params = pathMatch({ sensitive: false, trailing: false, end: false })(mockerKey.split(new RegExp(rgxStr))[1])(URL.parse(req.url).pathname);
       result(req, res, next);
+    } else if (res.statusCode === 204 || res.statusCode === 304) {
+      // 204/304 must not carry a body; res.json would add one and strict clients reject it.
+      res.end();
     } else {
       res.json(result);
     }
