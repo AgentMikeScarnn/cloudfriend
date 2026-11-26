@@ -1,0 +1,17 @@
+{
+  "frames": "../frames/manifest.json",
+  "rangeFormat": "inclusive frame indexes into the frame list, played in order",
+  "gestures": {
+    "idle": { "ranges": [{ "from": 0, "to": 1 }, { "from": 0, "to": 0 }], "loop": true },
+    "thinking": { "ranges": [{ "from": 2, "to": 2 }], "loop": false },
+    "offer": { "ranges": [{ "from": 3, "to": 4 }], "loop": false },
+    "press": { "ranges": [{ "from": 5, "to": 5 }], "loop": false },
+    "earlyRelease": { "ranges": [{ "from": 7, "to": 7 }, { "from": 3, "to": 4 }], "loop": false },
+    "success": { "ranges": [{ "from": 6, "to": 6 }], "loop": false, "fadeOutMs": 200 }
+  },
+  "overlays": {
+    "open": "palm-open.png",
+    "contact": "palm-contact.png",
+    "glint": "contact-glint.png"
+  }
+}

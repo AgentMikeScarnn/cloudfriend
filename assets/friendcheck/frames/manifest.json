@@ -1,0 +1,20 @@
+{
+  "frameSize": { "width": 768, "height": 512 },
+  "anchorPx": { "x": 384, "y": 491 },
+  "palmTarget": {
+    "frames": ["high-five", "hold"],
+    "centerPx": { "x": 107, "y": 183 },
+    "boxPx": { "x": 39, "y": 96, "width": 147, "height": 135 }
+  },
+  "durationUnit": "ms",
+  "frames": [
+    { "index": 0, "name": "idle", "file": "idle.png", "durationMs": 2400, "until": null },
+    { "index": 1, "name": "blink", "file": "blink.png", "durationMs": 100, "until": null },
+    { "index": 2, "name": "thinking", "file": "thinking.png", "durationMs": null, "until": "next-state" },
+    { "index": 3, "name": "lift", "file": "lift.png", "durationMs": 150, "until": null },
+    { "index": 4, "name": "high-five", "file": "high-five.png", "durationMs": null, "until": "press" },
+    { "index": 5, "name": "hold", "file": "hold.png", "durationMs": 1200, "until": "release-or-verification-result" },
+    { "index": 6, "name": "verified", "file": "verified.png", "durationMs": 650, "until": null },
+    { "index": 7, "name": "retry", "file": "retry.png", "durationMs": 600, "until": null }
+  ]
+}
