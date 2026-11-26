@@ -4,53 +4,67 @@ import { Request, Response, NextFunction } from 'express';
 import { MockerOption, MockerProxyRoute } from '.';
 import { pathMatch } from './utils';
 
-type MockerHandleOptions = {
+type ParserFactory = (options: MockerOption) => ReturnType<typeof bodyParser.json>;
+
+type HandleContext = {
   req: Request;
   res: Response;
   next: NextFunction;
   options: MockerOption;
   mocker: MockerProxyRoute;
   mockerKey: string;
-}
+};
 
-export function mockerHandle(param: MockerHandleOptions) {
-  const { options = {}, req, res, next, mocker, mockerKey } = param || {};
-  let bodyParserMethd = bodyParser.json({ ...options.bodyParserJSON }); // 默认使用json解析
-  /**
-   * `application/x-www-form-urlencoded; charset=UTF-8` => `application/x-www-form-urlencoded`
-   * Issue: https://github.com/eulaerieo/friendmock/issues/50
-   */
-  let contentType = req.get('Content-Type');
-  contentType = contentType && contentType.replace(/;.*$/, '');
-  if(options.bodyParserConf && options.bodyParserConf[contentType]) {
-    // 如果存在options.bodyParserConf配置 {'text/plain': 'text','text/html': 'text'}
-    switch(options.bodyParserConf[contentType]){// 获取bodyParser的方法
-      case 'raw': bodyParserMethd = bodyParser.raw({...options.bodyParserRaw }); break;
-      case 'text': bodyParserMethd = bodyParser.text({...options.bodyParserText }); break;
-      case 'urlencoded': bodyParserMethd = bodyParser.urlencoded({extended: false, ...options.bodyParserUrlencoded }); break;
-      case 'json': bodyParserMethd = bodyParser.json({ ...options.bodyParserJSON });//使用json解析 break;
-    }
-  } else {
-    // 兼容原来的代码,默认解析
-    // Compatible with the original code, default parsing
-    switch(contentType){
-      case 'text/plain': bodyParserMethd = bodyParser.raw({...options.bodyParserRaw }); break;
-      case 'text/html': bodyParserMethd = bodyParser.text({...options.bodyParserText }); break;
-      case 'application/x-www-form-urlencoded': bodyParserMethd = bodyParser.urlencoded({extended: false, ...options.bodyParserUrlencoded }); break;
-    }
+const MEDIA_TYPE_PARAMS = /;.*$/;
+
+/**
+ * Picks a body parser for the request media type. An explicit entry in
+ * `bodyParserConf` wins; the fallback table keeps older configurations working
+ * without one. Returns undefined when the caller should use the JSON default.
+ */
+function parserForMediaType(mediaType: string, options: MockerOption): ParserFactory | undefined {
+  const overrides = options.bodyParserConf;
+  const kind = overrides ? overrides[mediaType] : undefined;
+
+  switch (kind) {
+    case 'raw': return (o) => bodyParser.raw({ ...o.bodyParserRaw });
+    case 'text': return (o) => bodyParser.text({ ...o.bodyParserText });
+    case 'urlencoded': return (o) => bodyParser.urlencoded({ extended: false, ...o.bodyParserUrlencoded });
+    case 'json': return (o) => bodyParser.json({ ...o.bodyParserJSON });
+    default: break;
   }
 
-  bodyParserMethd(req, res, function () {
-    const result = mocker[mockerKey];
-    if (typeof result === 'function') {
-      const rgxStr = ~mockerKey.indexOf(' ') ? ' ' : '';
-      req.params = pathMatch({ sensitive: false, trailing: false, end: false })(mockerKey.split(new RegExp(rgxStr))[1])(URL.parse(req.url).pathname);
-      result(req, res, next);
-    } else if (res.statusCode === 204 || res.statusCode === 304) {
-      // 204/304 must not carry a body; res.json would add one and strict clients reject it.
-      res.end();
-    } else {
-      res.json(result);
+  switch (mediaType) {
+    case 'text/plain': return (o) => bodyParser.raw({ ...o.bodyParserRaw });
+    case 'text/html': return (o) => bodyParser.text({ ...o.bodyParserText });
+    case 'application/x-www-form-urlencoded': return (o) => bodyParser.urlencoded({ extended: false, ...o.bodyParserUrlencoded });
+    default: return undefined;
+  }
+}
+
+export function mockerHandle(ctx: HandleContext) {
+  const { options = {}, req, res, next, mocker, mockerKey } = ctx || {};
+
+  const mediaType = (req.get('Content-Type') || '').replace(MEDIA_TYPE_PARAMS, '');
+  const factory = parserForMediaType(mediaType, options);
+  const parse = factory ? factory(options) : bodyParser.json({ ...options.bodyParserJSON });
+
+  parse(req, res, () => {
+    const entry = mocker[mockerKey];
+
+    if (typeof entry === 'function') {
+      const [method, route] = mockerKey.split(' ');
+      req.params = pathMatch({ sensitive: false, trailing: false, end: false })(route)(URL.parse(req.url).pathname);
+      entry(req, res, next);
+      return;
     }
+
+    // 204 and 304 carry no payload; a body would make strict clients reject the response
+    if (res.statusCode === 204 || res.statusCode === 304) {
+      res.end();
+      return;
+    }
+
+    res.json(entry);
   });
 }

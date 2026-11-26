@@ -35,6 +35,12 @@ Maintained inside Cloudfriend. Diverges from the library it grew out of: no body
 and 304, pinned fixtures for the empty response path, and a fixture tree that survives
 restarts.
 
+## Lineage
+
+Grew out of mocker-api and diverges from it. The request and proxy paths were
+rewritten, and scenario selection, fault injection, signing and recording do not exist
+upstream.
+
 ## Layout
 
 | path | contents |

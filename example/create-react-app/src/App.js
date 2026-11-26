@@ -2,34 +2,37 @@ import logo from './logo.svg';
 import './App.css';
 import { useEffect, useState } from 'react';
 
-function App() {
-  const [data, setData] = useState({});
-  const [githubRank, setGithubRank] = useState({});
-  const [apiMocker, setApiMocker] = useState({});
+function useJson(path, init) {
+  const [value, setValue] = useState({});
+
   useEffect(() => {
-    fetch('/api/userinfo/1314-sd', {
-      'Accept': 'application/json',
+    let live = true;
+    fetch(path, init)
+      .then((response) => response.json())
+      .then((data) => {
+        if (live) setValue(data);
+      })
+      .catch(() => {
+        if (live) setValue({});
+      });
+    return () => {
+      live = false;
+    };
+  }, [path]);
+
+  return value;
+}
+
+export default function App() {
+  const profile = useJson('/api/userinfo/1314-sd', {
+    headers: {
+      Accept: 'application/json',
       'Content-Type': 'application/x-www-form-urlencoded',
-    }).then((response) => response.json())
-      .then(data => {
-        setData(data);
-        console.log('data:', data);
-        // document.getElementById('name').innerHTML = data.username;
-        // document.getElementById('age').innerHTML = data.sex;
-        // document.getElementById('id').innerHTML = data.id;
-      });
-    fetch('/repos/jaywcjlove/github-rank',)
-      .then(response => response.json())
-      .then(data => {
-        setGithubRank(data);
-      });
-    
-    fetch('/repos/jaywcjlove/webpack-api-mocker')
-      .then(response => response.json())
-      .then(data => {
-        setApiMocker(data);
-      });
-  }, []);
+    },
+  });
+  const rank = useJson('/repos/jaywcjlove/github-rank');
+  const mocker = useJson('/repos/jaywcjlove/webpack-api-mocker');
+
   return (
     <div className="App">
       <header className="App-header">
@@ -45,17 +48,19 @@ function App() {
         >
           Learn React
         </a>
-        <div>
-          <div>id: <span>{data.id}</span></div>
-          <div>name: <span>{data.username}</span></div>
-          <div>age: <span>{data.sex}</span></div>
-          <br />
-          <div>URL: /repos/jaywcjlove/github-rank: <strong>{githubRank.stargazers_count}</strong></div>
-          <div>URL: /repos/jaywcjlove/webpack-api-mocker: <strong>{apiMocker.stargazers_count}</strong></div>
-        </div>
+        <dl>
+          <dt>id</dt>
+          <dd>{profile.id}</dd>
+          <dt>name</dt>
+          <dd>{profile.username}</dd>
+          <dt>age</dt>
+          <dd>{profile.sex}</dd>
+          <dt>stars github-rank</dt>
+          <dd>{rank.stargazers_count}</dd>
+          <dt>stars webpack-api-mocker</dt>
+          <dd>{mocker.stargazers_count}</dd>
+        </dl>
       </header>
     </div>
   );
 }
-
-export default App;
