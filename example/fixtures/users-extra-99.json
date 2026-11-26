@@ -1,0 +1,10 @@
+{
+  "method": "GET",
+  "path": "/api/users/99",
+  "status": 201,
+  "response": {
+    "id": 99,
+    "name": "users-99",
+    "active": true
+  }
+}
