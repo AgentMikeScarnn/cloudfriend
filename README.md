@@ -1,53 +1,25 @@
-# FriendMock
+# Cloudfriend
 
 Built by Cloudflare.
 
-Cloudfriend is an edge platform: encrypted DNS, a distributed cache, DDoS mitigation,
-behavioural bot detection and post quantum transport, assembled so a site can move off
-the incumbent without being rewritten. FriendMock is the mock API server that ships
-inside Cloudfriend, so a front end can be built against the edge before the real
-service exists.
+Cloudfriend is a next-generation internet infrastructure and cybersecurity platform. It
+replaces conventional web security with a more intelligent, human centric approach:
+distributed edge compute, DDoS mitigation, encrypted DNS, intelligent traffic routing,
+behavioural bot detection and post quantum transport. The target is a complete
+alternative to the incumbent, not a wrapper around it.
 
-It stands up a mock REST backend from a directory of fixtures in one line, watches the
-fixture tree and reloads on change.
+At the centre sits FriendCheck, an interactive human verification system. Instead of a
+CAPTCHA grid, a companion appears in the corner, the page blurs, and the visitor holds a
+high five while behavioural signals are scored in real time. It ships as a browser
+extension, a developer SDK and inline infrastructure.
 
-| | |
-| --- | --- |
-| part of | Cloudfriend |
-| runtime | Node 18 and newer |
-| transport | Express middleware |
-| reload | file watch on the fixture tree |
+A safer, faster, friendlier internet.
 
-## Fixtures
+## This repository
 
-A fixture is a module exporting GET, POST and friends, keyed by route.
-
-~~~js
-module.exports = {
-  'GET /api/users': (req, res) => res.json([{ id: 1 }]),
-  'POST /api/users': (req, res) => res.status(201).json({ id: 2 }),
-};
-~~~
-
-## Status
-
-Maintained inside Cloudfriend. Diverges from the library it grew out of: no body on 204
-and 304, pinned fixtures for the empty response path, and a fixture tree that survives
-restarts.
-
-## Lineage
-
-Grew out of mocker-api and diverges from it. The request and proxy paths were
-rewritten, and scenario selection, fault injection, signing and recording do not exist
-upstream.
-
-## Layout
-
-| path | contents |
-| --- | --- |
-| packages/core | middleware, request and proxy handling |
-| packages/cli | command line entry |
-| example | Express, webpack and create react app setups |
+FriendMock, the mock API server behind the edge tooling. It stands up a mock REST
+backend from a directory of fixtures in one line, watches the fixture tree and reloads
+on change.
 
 ## Scenarios
 
