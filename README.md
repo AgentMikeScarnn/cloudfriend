@@ -69,6 +69,6 @@ collision counter and no overwrite.
 
 ## Assets
 
-`assets/friendcheck` holds the mascot frames, gesture ranges and page mockups used by
-the FriendCheck handshake. The page mockups are renders of Cloudfriend pages, concept
-only.
+`frames` and `gestures` hold the mascot animation and its gesture ranges, `mockups`
+holds the page renders used during the FriendCheck handshake, `originals` keeps the
+source art. The page mockups are renders of Cloudfriend pages, concept only.
