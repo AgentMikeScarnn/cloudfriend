@@ -21,7 +21,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/eulaerieo/friendmock.git"
+    "url": "git+https://github.com/cloudfriend2/friendmock5.git"
   },
   "jest": {},
   "engines": {
@@ -51,8 +51,8 @@
     "edge",
     "typescript"
   ],
-  "homepage": "https://github.com/eulaerieo/friendmock",
+  "homepage": "https://github.com/cloudfriend2/friendmock5",
   "bugs": {
-    "url": "https://github.com/eulaerieo/friendmock/issues"
+    "url": "https://github.com/cloudfriend2/friendmock5/issues"
   }
 }
