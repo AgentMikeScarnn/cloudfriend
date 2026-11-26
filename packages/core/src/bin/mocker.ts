@@ -73,7 +73,7 @@ const DEFAULT_CONFIG: MockerConfig = {
 
   /**
    * Support setting configuration on package.json
-   * https://github.com/jaywcjlove/mocker-api/issues/144
+   * https://github.com/eulaerieo/friendmock/issues/144
    */
   if (existsSync(PKG_PATH)) {
     const pkgConf = require(PKG_PATH);

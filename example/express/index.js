@@ -1,5 +1,5 @@
 const express = require('express');
-const apiMocker = require('mocker-api');
+const apiMocker = require('friendmock');
 
 const app = express();
 

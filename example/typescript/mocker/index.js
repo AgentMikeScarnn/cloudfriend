@@ -1,4 +1,4 @@
-const delay = require('mocker-api/delay');
+const delay = require('friendmock/delay');
 const user = require('./user.mock');
 
 // 是否禁用代理

@@ -11,7 +11,7 @@
     "react-scripts": "~5.0.1"
   },
   "devDependencies": {
-    "mocker-api": "^4.0.0"
+    "friendmock": "^4.0.0"
   },
   "scripts": {
     "start": "react-scripts start",

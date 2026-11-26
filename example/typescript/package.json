@@ -15,6 +15,6 @@
   "dependencies": {
     "@types/express": "~5.0.6",
     "express": "~5.2.1",
-    "mocker-api": "^4.0.0"
+    "friendmock": "^4.0.0"
   }
 }

@@ -1,4 +1,4 @@
-Mocker API Example
+FriendMock Example
 ---
 
 

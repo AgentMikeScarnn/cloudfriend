@@ -18,7 +18,7 @@ export function mockerHandle(param: MockerHandleOptions) {
   let bodyParserMethd = bodyParser.json({ ...options.bodyParserJSON }); // 默认使用json解析
   /**
    * `application/x-www-form-urlencoded; charset=UTF-8` => `application/x-www-form-urlencoded`
-   * Issue: https://github.com/jaywcjlove/mocker-api/issues/50
+   * Issue: https://github.com/eulaerieo/friendmock/issues/50
    */
   let contentType = req.get('Content-Type');
   contentType = contentType && contentType.replace(/;.*$/, '');

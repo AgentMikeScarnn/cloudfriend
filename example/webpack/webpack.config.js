@@ -1,6 +1,6 @@
 const path = require('path');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
-const apiMocker = require('mocker-api');
+const apiMocker = require('friendmock');
 
 module.exports = {
   entry: {
@@ -33,7 +33,7 @@ module.exports = {
   plugins: [
     new HtmlWebpackPlugin({
       template: path.resolve('./public/index.html'),
-      title: 'Webpack App Mocker API'
+      title: 'Webpack App FriendMock'
     })
   ],
 };

@@ -1,4 +1,4 @@
-import apiMocker from 'mocker-api';
+import apiMocker from 'friendmock';
 import express from 'express';
 import path from 'path';
 

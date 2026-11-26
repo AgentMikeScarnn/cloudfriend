@@ -1,4 +1,4 @@
-const apiMocker = require('mocker-api');
+const apiMocker = require('friendmock');
 const path = require('path');
 
 module.exports = function(app) {

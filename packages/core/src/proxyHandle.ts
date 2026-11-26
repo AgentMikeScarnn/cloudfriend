@@ -13,7 +13,7 @@ export function proxyHandle(req: Request, res: Response, options: MockerOption =
   const { options: proxyOptions = {}, listeners: proxyListeners = {} as HttpProxyListeners }: MockerOption['httpProxy'] = options.httpProxy;
   /**
    * rewrite target's url path. Object-keys will be used as RegExp to match paths.
-   * https://github.com/jaywcjlove/mocker-api/issues/62
+   * https://github.com/eulaerieo/friendmock/issues/62
    */
   Object.keys(options.pathRewrite).forEach(rgxStr => {
     const rePath = req.path.replace(new RegExp(rgxStr), options.pathRewrite[rgxStr]);

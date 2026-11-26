@@ -101,7 +101,7 @@ export interface MockerOption {
   /**
    * priority 'proxy' or 'mocker'
    * @default `proxy`
-   * @issue [#151](https://github.com/jaywcjlove/mocker-api/issues/151)
+   * @issue [#151](https://github.com/eulaerieo/friendmock/issues/151)
    */
   priority?: 'proxy' | 'mocker';
   /**
@@ -110,7 +110,7 @@ export interface MockerOption {
   changeHost?: boolean;
   /**
    * rewrite target's url path. 
-   * Object-keys will be used as RegExp to match paths. [#62](https://github.com/jaywcjlove/mocker-api/issues/62)
+   * Object-keys will be used as RegExp to match paths. [#62](https://github.com/eulaerieo/friendmock/issues/62)
    * @default `{}`
    */
   pathRewrite?: Record<string, string>,
@@ -201,7 +201,7 @@ export default function mockerApi(app: Application, watchFile: string | string[]
 
   /**
    * Mybe watch file or pass parameters
-   * https://github.com/jaywcjlove/mocker-api/issues/116
+   * https://github.com/eulaerieo/friendmock/issues/116
    */
   const isWatchFilePath = (Array.isArray(watchFile) && watchFile.every(val => typeof val === 'string')) || typeof watchFile === 'string';
   mocker = isWatchFilePath ? getConfig() : watchFile;
@@ -299,7 +299,7 @@ export default function mockerApi(app: Application, watchFile: string | string[]
     });
     /**
      * Access Control Allow options.
-     * https://github.com/jaywcjlove/mocker-api/issues/61
+     * https://github.com/eulaerieo/friendmock/issues/61
      */
     const accessOptions: MockerOption['header'] = {
       'Access-Control-Allow-Origin': req.get('Origin') || '*',
@@ -320,14 +320,14 @@ export default function mockerApi(app: Application, watchFile: string | string[]
         return false;
       }
     })
-    // fix issue 34 https://github.com/jaywcjlove/mocker-api/issues/34
+    // fix issue 34 https://github.com/eulaerieo/friendmock/issues/34
     // In some cross-origin http request, the browser will send the preflighted options request before sending the request methods written in the code.
     if (!mockerKey && req.method.toLocaleUpperCase() === 'OPTIONS' && proxyKeyString) {
       return res.sendStatus(200);
     }
 
     /**
-     * priority 'proxy' or 'mocker' [#151](https://github.com/jaywcjlove/mocker-api/issues/151)
+     * priority 'proxy' or 'mocker' [#151](https://github.com/eulaerieo/friendmock/issues/151)
      */
     if (options.priority === 'mocker') {
       if (mocker[mockerKey]) {
@@ -359,7 +359,7 @@ export default function mockerApi(app: Application, watchFile: string | string[]
     } catch (e) {}
     var module = require.cache[modulePath];
     if (!module) return;
-    // https://github.com/jaywcjlove/mocker-api/issues/42
+    // https://github.com/eulaerieo/friendmock/issues/42
     clearModule(modulePath);
   }
   /**

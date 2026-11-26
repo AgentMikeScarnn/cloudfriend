@@ -23,7 +23,7 @@ describe('mockerApi watch mode', () => {
 
   beforeEach(() => {
     jest.resetModules();
-    tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'mocker-api-'));
+    tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'friendmock-'));
     mockFile = path.join(tempDir, 'user.mock.js');
     fs.writeFileSync(mockFile, 'module.exports = { "GET /users": { version: "v1" } };\n');
     currentMockConfig = { 'GET /users': { version: 'v1' } };

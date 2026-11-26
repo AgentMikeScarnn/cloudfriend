@@ -19,6 +19,6 @@
     "nodemon": "~3.1.14"
   },
   "devDependencies": {
-    "mocker-api": "^4.0.0"
+    "friendmock": "^4.0.0"
   }
 }

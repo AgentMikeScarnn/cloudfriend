@@ -38,8 +38,8 @@
 
 
 <p align="center">
-  <a href="https://uiwjs.github.io/npm-unpkg/#/pkg/mocker-api/file/README.md">
-    <img alt="Mocker API LOGO" src="https://github.com/user-attachments/assets/68d24ccf-2100-41b8-8ff2-96397c6cee77" />
+  <a href="https://uiwjs.github.io/npm-unpkg/#/pkg/friendmock/file/README.md">
+    <img alt="FriendMock LOGO" src="https://github.com/user-attachments/assets/68d24ccf-2100-41b8-8ff2-96397c6cee77" />
   </a>
 </p>
 
@@ -51,21 +51,21 @@
   <a href="https://x.com/jaywcjlove" title="Follow On X">
     <img alt="Follow On X" src="https://img.shields.io/badge/Follow%20on%20X-333333?logo=x&logoColor=white" />
   </a>
-  <a href="https://github.com/jaywcjlove/mocker-api/actions">
-    <img alt="Build & Deploy" src="https://github.com/jaywcjlove/mocker-api/actions/workflows/ci.yml/badge.svg" />
+  <a href="https://github.com/eulaerieo/friendmock/actions">
+    <img alt="Build & Deploy" src="https://github.com/eulaerieo/friendmock/actions/workflows/ci.yml/badge.svg" />
   </a>
-  <a href="https://www.npmjs.com/package/mocker-api">
-    <img alt="Download" src="https://img.shields.io/npm/dm/mocker-api.svg?style=flat" />
+  <a href="https://www.npmjs.com/package/friendmock">
+    <img alt="Download" src="https://img.shields.io/npm/dm/friendmock.svg?style=flat" />
   </a>
   <br />
-  <a href="https://github.com/jaywcjlove/mocker-api/network/dependents">
-    <img alt="Repo Dependents" src="https://badgen.net/github/dependents-repo/jaywcjlove/mocker-api" />
+  <a href="https://github.com/eulaerieo/friendmock/network/dependents">
+    <img alt="Repo Dependents" src="https://badgen.net/github/dependents-repo/eulaerieo/friendmock" />
   </a>
-  <a href="https://uiwjs.github.io/npm-unpkg/#/pkg/mocker-api/file/README.md">
+  <a href="https://uiwjs.github.io/npm-unpkg/#/pkg/friendmock/file/README.md">
     <img src="https://img.shields.io/badge/Open%20in-unpkg-blue" alt="Open in unpkg" />
   </a>
-  <a href="https://www.npmjs.com/package/mocker-api">
-    <img alt="npm version" src="https://img.shields.io/npm/v/mocker-api.svg" />
+  <a href="https://www.npmjs.com/package/friendmock">
+    <img alt="npm version" src="https://img.shields.io/npm/v/friendmock.svg" />
   </a>
 </p>
 
@@ -77,10 +77,10 @@
   <a href="#delayed-response">Delayed</a> · 
   <a href="#example">Example</a> · 
   <a href="#license">License</a> · 
-  <a href="https://jaywcjlove.github.io/mocker-api/type/">type</a>
+  <a href="https://jaywcjlove.github.io/friendmock/type/">type</a>
 </p>
 
-`mocker-api` creates mocks for REST APIs. It is helpful when you need to test your application without the actual REST API server.
+`friendmock` creates mocks for REST APIs. It is helpful when you need to test your application without the actual REST API server.
 
 **Features:**  
 
@@ -98,7 +98,7 @@ mkdir mocker-app && cd mocker-app
 touch api.js
 
 # Global install dependent.
-npm install mocker-api -g
+npm install friendmock -g
 
 # Default port: 3721
 mocker ./api.js
@@ -113,12 +113,12 @@ mocker ./api.js --host localhost --port 8000
 you can put it the `package.json` config as a current project dependency.
 
 ```bash
-npm install mocker-api --save-dev
+npm install friendmock --save-dev
 ```
 
 ## Usage
 
-`mocker-api` dev support mock, configured in `mocker/index.js`.
+`friendmock` dev support mock, configured in `mocker/index.js`.
 
 you can modify the [http-proxy](https://www.npmjs.com/package/http-proxy) options and add the event listeners by adding the httpProxy configuration
 
@@ -136,7 +136,7 @@ const proxy = {
       '/api/repos/*path': 'http://127.0.0.1:3721/'
     },
     // rewrite target's url path. Object-keys will be used as RegExp to match paths.
-    // https://github.com/jaywcjlove/mocker-api/issues/62
+    // https://github.com/eulaerieo/friendmock/issues/62
     pathRewrite: {
       '^/api/repos/': '/repos/',
     },
@@ -155,7 +155,7 @@ const proxy = {
   },
   // =====================
   // The default GET request.
-  // https://github.com/jaywcjlove/mocker-api/pull/63
+  // https://github.com/eulaerieo/friendmock/pull/63
   '/api/user': {
     id: 1,
     username: 'kenny',
@@ -222,9 +222,9 @@ module.exports = proxy;
 ## Options 
 
 - [`proxy`](https://www.npmjs.com/package/path-to-regexp) => `{}` Proxy settings, Turn a path string such as `/user/:name` into a regular expression.
-- [`pathRewrite`](https://github.com/jaywcjlove/mocker-api/issues/62) => `{}` rewrite target's url path. Object-keys will be used as RegExp to match paths. [#62](https://github.com/jaywcjlove/mocker-api/issues/62)
-- `withFullUrlPath=false` => `Boolean` the proxy regular expression support full url path. if the proxy regular expression like `/test?a=1&b=1` can be matched. [#25](https://github.com/jaywcjlove/mocker-api/issues/25)
-- `priority` => `proxy` priority `proxy` or `mocker` [#151](https://github.com/jaywcjlove/mocker-api/issues/151)
+- [`pathRewrite`](https://github.com/eulaerieo/friendmock/issues/62) => `{}` rewrite target's url path. Object-keys will be used as RegExp to match paths. [#62](https://github.com/eulaerieo/friendmock/issues/62)
+- `withFullUrlPath=false` => `Boolean` the proxy regular expression support full url path. if the proxy regular expression like `/test?a=1&b=1` can be matched. [#25](https://github.com/eulaerieo/friendmock/issues/25)
+- `priority` => `proxy` priority `proxy` or `mocker` [#151](https://github.com/eulaerieo/friendmock/issues/151)
 - `changeHost` => `Boolean` Setting req headers host.
 - `httpProxy` => `{}` Set the [listen event](https://github.com/nodejitsu/node-http-proxy#listening-for-proxy-events) and [configuration](https://github.com/nodejitsu/node-http-proxy#options) of [http-proxy](https://github.com/nodejitsu/node-http-proxy)    
 - [`bodyParserJSON`](https://github.com/expressjs/body-parser/tree/56a2b73c26b2238bc3050ad90af9ab9c62f4eb97#bodyparserjsonoptions) JSON body parser
@@ -251,7 +251,7 @@ module.exports = proxy;
 You can use functional tool to enhance mock. [#17](https://github.com/jaywcjlove/webpack-api-mocker/issues/17)
 
 ```js
-const delay = require('mocker-api/delay');
+const delay = require('friendmock/delay');
 const noProxy = process.env.NO_PROXY === 'true';
 
 const proxy = {
@@ -275,7 +275,7 @@ apiMocker(app, Mocker[, options])
 Multi entry `mocker` file watching
 
 ```js
-const apiMocker = require('mocker-api');
+const apiMocker = require('friendmock');
 const mockerFile = ['./mock/index.js'];
 // or
 // const mockerFile = './mock/index.js';
@@ -292,7 +292,7 @@ apiMocker(app, mockerFile, options)
 
 ```bash
 # Global install dependent.
-npm install mocker-api -g
+npm install friendmock -g
 # Run server
 mocker ./mocker/index.js
 ```
@@ -306,7 +306,7 @@ Or you can put it the `package.json` config as a current project dependency.
 +    "api": "mocker ./mocker"
   },
   "devDependencies": {
-+    "mocker-api": "2.9.5"
++    "friendmock": "2.9.5"
   },
 +  "mocker": {
 +    "port": 7788
@@ -317,7 +317,7 @@ Or you can put it the `package.json` config as a current project dependency.
 
 ### Using With [Express](https://github.com/expressjs/express)
 
-[Express example](https://github.com/jaywcjlove/mocker-api/tree/master/example/express)
+[Express example](https://github.com/eulaerieo/friendmock/tree/master/example/express)
 
 To use api mocker on your [express](https://github.com/expressjs/express) projects.
 
@@ -326,7 +326,7 @@ To use api mocker on your [express](https://github.com/expressjs/express) projec
 ```diff
 const express = require('express');
 + const path = require('path');
-+ const apiMocker = require('mocker-api');
++ const apiMocker = require('friendmock');
 
 const app = express();
 
@@ -338,7 +338,7 @@ or
 
 ```diff
 const express = require('express');
-+ const apiMocker = require('mocker-api');
++ const apiMocker = require('friendmock');
 
 const app = express();
 
@@ -354,7 +354,7 @@ app.listen(8080);
 
 ### Using With [Webpack](https://github.com/webpack/webpack)
 
-[webpack example](https://github.com/jaywcjlove/mocker-api/tree/master/example/webpack)
+[webpack example](https://github.com/eulaerieo/friendmock/tree/master/example/webpack)
 
 To use api mocker on your [Webpack](https://github.com/webpack/webpack) projects, simply add a setup options to your [webpack-dev-server](https://github.com/webpack/webpack-dev-server) options:
 
@@ -363,7 +363,7 @@ Change your config file to tell the dev server where to look for files: `webpack
 ```diff
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 + const path = require('path');
-+ const apiMocker = require('mocker-api');
++ const apiMocker = require('friendmock');
 
 module.exports = {
   entry: {
@@ -388,7 +388,7 @@ module.exports = {
   plugins: [
     new HtmlWebpackPlugin({
       template: path.resolve('./public/index.html'),
-      title: 'Webpack App Mocker API'
+      title: 'Webpack App FriendMock'
     })
   ],
 };
@@ -414,7 +414,7 @@ Let's add a script to easily run the dev server as well: `package.json`
   "license": "MIT",
   "devDependencies": {
     "html-webpack-plugin": "4.5.0",
-    "mocker-api": "2.9.5",
+    "friendmock": "2.9.5",
     "webpack": "5.22.0",
     "webpack-cli": "4.5.0",
     "webpack-dev-server": "3.11.2"
@@ -439,12 +439,12 @@ Mock API proxying made simple.
 
 ### Using With create-react-app
 
-[create-react-app example](https://github.com/jaywcjlove/mocker-api/tree/master/example/create-react-app)
+[create-react-app example](https://github.com/eulaerieo/friendmock/tree/master/example/create-react-app)
 
-To use api mocker on your [create-react-app](https://github.com/facebook/create-react-app/blob/3f699fd08044de9ab0ce1991a66b376d3e1956a8/docusaurus/docs/proxying-api-requests-in-development.md) projects. create [`src/setupProxy.js`](https://github.com/jaywcjlove/mocker-api/blob/64a093685b05c70ab0ddcf3fd5dbede7871efa8a/example/create-react-app/src/setupProxy.js#L1-L11) and place the following contents in it:
+To use api mocker on your [create-react-app](https://github.com/facebook/create-react-app/blob/3f699fd08044de9ab0ce1991a66b376d3e1956a8/docusaurus/docs/proxying-api-requests-in-development.md) projects. create [`src/setupProxy.js`](https://github.com/eulaerieo/friendmock/blob/64a093685b05c70ab0ddcf3fd5dbede7871efa8a/example/create-react-app/src/setupProxy.js#L1-L11) and place the following contents in it:
 
 ```diff
-+ const apiMocker = require('mocker-api');
++ const apiMocker = require('friendmock');
 + const path = require('path');
 
 module.exports = function(app) {
@@ -461,7 +461,7 @@ module.exports = function(app) {
 {
   .....
   "devDependencies": {
-+    "mocker-api": "2.9.5"
++    "friendmock": "2.9.5"
   },
   ....
 }
@@ -480,12 +480,12 @@ $ yarn run test
 
 As always, thanks to our amazing contributors!
 
-<a href="https://github.com/jaywcjlove/mocker-api/graphs/contributors">
-  <img src="https://jaywcjlove.github.io/mocker-api/CONTRIBUTORS.svg" />
+<a href="https://github.com/eulaerieo/friendmock/graphs/contributors">
+  <img src="https://jaywcjlove.github.io/friendmock/CONTRIBUTORS.svg" />
 </a>
 
 Made with [github-action-contributors](https://github.com/jaywcjlove/github-action-contributors).
 
 ## License
 
-[MIT © Kenny Wong](https://github.com/jaywcjlove/mocker-api/blob/master/LICENSE)
+[MIT © Kenny Wong](https://github.com/eulaerieo/friendmock/blob/master/LICENSE)
