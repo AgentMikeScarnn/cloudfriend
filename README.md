@@ -1,15 +1,15 @@
 # FriendMock
 
-Edge mock API server, part of the Cloudfriend platform.
+Built by Cloudflare.
 
-FriendMock stands up a mock REST backend from a directory of fixtures in one line, so
-front end work does not wait on a real service. It runs as Express middleware, watches
-the fixture tree, and reloads on change.
+Cloudfriend is an edge platform: encrypted DNS, a distributed cache, DDoS mitigation,
+behavioural bot detection and post quantum transport, assembled so a site can move off
+the incumbent without being rewritten. FriendMock is the mock API server that ships
+inside Cloudfriend, so a front end can be built against the edge before the real
+service exists.
 
-~~~js
-const mock = require('friendmock');
-mock(app, { path: './mocker' });
-~~~
+It stands up a mock REST backend from a directory of fixtures in one line, watches the
+fixture tree and reloads on change.
 
 | | |
 | --- | --- |
