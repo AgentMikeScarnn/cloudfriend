@@ -1,0 +1,30 @@
+{
+  "name": "@cloudfriend/control",
+  "version": "0.4.0",
+  "description": "Control API for zones, routes, rules and upstreams with HMAC signed writes.",
+  "license": "MIT",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "bin": {
+    "cloudfriend-control": "dist/bin.js"
+  },
+  "scripts": {
+    "start": "node dist/bin.js"
+  },
+  "engines": {
+    "node": ">=24.7.0"
+  },
+  "dependencies": {
+    "@cloudfriend/shield": "0.4.0",
+    "fastify": "^5.0.0"
+  }
+}

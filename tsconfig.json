@@ -1,20 +1,32 @@
 {
-  "compilerOptions": {
-    "target": "ES2020",
-    "module": "commonjs",
-    "moduleResolution": "node",
-    "lib": ["ES2020"],
-    "types": ["node", "jest"],
-    "strict": true,
-    "noImplicitReturns": true,
-    "noFallthroughCasesInSwitch": true,
-    "esModuleInterop": true,
-    "forceConsistentCasingInFileNames": true,
-    "skipLibCheck": true,
-    "declaration": true,
-    "rootDir": "packages",
-    "outDir": "dist"
-  },
-  "include": ["packages/*/src/**/*.ts"]
+  "files": [],
+  "references": [
+    {
+      "path": "packages/telemetry"
+    },
+    {
+      "path": "packages/fixtures"
+    },
+    {
+      "path": "packages/friendcheck"
+    },
+    {
+      "path": "packages/shield"
+    },
+    {
+      "path": "packages/pq"
+    },
+    {
+      "path": "packages/dns"
+    },
+    {
+      "path": "packages/compute"
+    },
+    {
+      "path": "packages/control"
+    },
+    {
+      "path": "packages/edge"
+    }
+  ]
 }
-

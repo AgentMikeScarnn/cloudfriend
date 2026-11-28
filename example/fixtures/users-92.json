@@ -1,9 +1,0 @@
-{
-  "method": "DELETE",
-  "path": "/api/users/32",
-  "status": 200,
-  "response": {
-    "deleted": true,
-    "id": 32
-  }
-}

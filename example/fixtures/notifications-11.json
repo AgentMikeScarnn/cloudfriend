@@ -1,9 +1,0 @@
-{
-  "method": "DELETE",
-  "path": "/api/notifications/68",
-  "status": 200,
-  "response": {
-    "deleted": true,
-    "id": 68
-  }
-}

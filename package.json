@@ -1,59 +1,29 @@
 {
-  "name": "friendmock",
+  "name": "cloudfriend",
+  "version": "0.4.0",
   "private": true,
-  "description": "Edge mock API server for Cloudfriend, the Cloudflare alternative. Fixture driven REST mocks as Express middleware.",
+  "description": "Cloudfriend is a self-hosted edge security stack: a TLS reverse proxy with a WAF, bot checks, DNS, sandboxed compute and metrics.",
+  "license": "MIT",
   "workspaces": [
-    "packages/*",
-    "example/*"
+    "packages/*"
   ],
   "scripts": {
-    "version": "lerna version --no-changelog --no-git-tag-version --no-push",
-    "doc": "lerna exec --scope friendmock -- typedoc src/index.ts src/delay.ts --name friendmock --out docs/type",
-    "build": "lerna exec --scope friendmock -- tsbb build",
-    "watch": "lerna exec --scope friendmock -- tsbb watch",
-    "test": "lerna exec --scope friendmock -- tsbb test",
-    "coverage": "lerna exec --scope friendmock -- tsbb test --coverage",
-    "example:base": "lerna exec --scope friendmock -- npm run api",
-    "example:create-react-app": "lerna exec --scope @example/create-react-app -- npm run build",
-    "example:typescript": "lerna exec --scope @example/typescript -- npm run build",
-    "example:webpack": "lerna exec --scope @example/webpack -- npm run build",
-    "clean": "lerna clean --yes"
+    "build": "tsc -b",
+    "clean": "tsc -b --clean",
+    "lint": "eslint . && tsc -p tsconfig.test.json",
+    "test": "npm run build && vitest run",
+    "up:local": "node scripts/stack.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "smoke:local": "node scripts/stack.mjs --smoke"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/cloudfriend2/friendmock5.git"
-  },
-  "jest": {},
   "engines": {
-    "node": ">=16.0.0"
-  },
-  "license": "MIT",
-  "author": "Kenny Wong <wowohoo@qq.com>",
-  "markdown-to-html": {
-    "reurls": {
-      "README-zh.md": "index.zh.html",
-      "README.md": "index.html"
-    }
+    "node": ">=24.7.0"
   },
   "devDependencies": {
-    "express": "~5.2.1",
-    "lerna": "^8.0.0",
-    "tsbb": "^4.1.3",
-    "typedoc": "~0.23.0"
-  },
-  "keywords": [
-    "cloudfriend",
-    "cloudflare",
-    "mock-api",
-    "express",
-    "middleware",
-    "fixtures",
-    "edge",
-    "typescript"
-  ],
-  "homepage": "https://github.com/cloudfriend2/friendmock5",
-  "bugs": {
-    "url": "https://github.com/cloudfriend2/friendmock5/issues"
+    "@types/node": "^24.0.0",
+    "eslint": "^9.0.0",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.0.0",
+    "vitest": "^3.2.0"
   }
 }
-

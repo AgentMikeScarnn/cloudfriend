@@ -1,0 +1,21 @@
+{
+  "name": "@cloudfriend/pq",
+  "version": "0.4.0",
+  "description": "FriendQuantum: hybrid X25519 + ML-KEM-768 key agreement and an AES-256-GCM record layer.",
+  "license": "MIT",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=24.7.0"
+  },
+  "dependencies": {}
+}

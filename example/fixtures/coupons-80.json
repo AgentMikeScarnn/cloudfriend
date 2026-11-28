@@ -1,9 +1,0 @@
-{
-  "method": "DELETE",
-  "path": "/api/coupons/25",
-  "status": 404,
-  "response": {
-    "deleted": true,
-    "id": 25
-  }
-}

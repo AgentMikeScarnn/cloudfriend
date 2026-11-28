@@ -1,9 +1,0 @@
-{
-  "method": "DELETE",
-  "path": "/api/plans/31",
-  "status": 500,
-  "response": {
-    "deleted": true,
-    "id": 31
-  }
-}

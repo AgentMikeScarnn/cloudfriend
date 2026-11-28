@@ -1,0 +1,35 @@
+{
+  "name": "@cloudfriend/edge",
+  "version": "0.4.0",
+  "description": "TLS terminating HTTP/2 reverse proxy running the shield pipeline in front of upstreams.",
+  "license": "MIT",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "bin": {
+    "cloudfriend-edge": "dist/bin.js"
+  },
+  "scripts": {
+    "start": "node dist/bin.js"
+  },
+  "engines": {
+    "node": ">=24.7.0"
+  },
+  "dependencies": {
+    "@cloudfriend/compute": "0.4.0",
+    "@cloudfriend/control": "0.4.0",
+    "@cloudfriend/friendcheck": "0.4.0",
+    "@cloudfriend/shield": "0.4.0",
+    "@cloudfriend/telemetry": "0.4.0",
+    "selfsigned": "^2.4.1",
+    "undici": "^7.0.0"
+  }
+}

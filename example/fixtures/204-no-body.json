@@ -1,6 +1,0 @@
-{
-  "method": "DELETE",
-  "path": "/api/cache/1",
-  "status": 204,
-  "response": null
-}

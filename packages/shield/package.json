@@ -1,0 +1,23 @@
+{
+  "name": "@cloudfriend/shield",
+  "version": "0.4.0",
+  "description": "FriendShield: compiled WAF rules, rate limits, ban list and challenge decisions.",
+  "license": "MIT",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=24.7.0"
+  },
+  "dependencies": {
+    "@cloudfriend/friendcheck": "0.4.0"
+  }
+}
