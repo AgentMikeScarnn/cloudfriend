@@ -12,7 +12,8 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "zones"
   ],
   "bin": {
     "cloudfriend-dns": "dist/bin.js"

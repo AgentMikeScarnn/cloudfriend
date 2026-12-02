@@ -1,0 +1,8 @@
+$ORIGIN cloudfriend.test.
+$TTL 300
+@        IN NS    ns1
+ns1      IN A     127.0.0.1
+app      60 IN A  127.0.0.1
+guarded  60 IN A  127.0.0.1
+www      IN CNAME app
+@        IN TXT   "cloudfriend local zone"
