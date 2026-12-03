@@ -66,6 +66,21 @@ function parseRateLimit(value: RateLimitSpec): RateLimitSpec {
   return { perClient, perZone, burst };
 }
 
+function parseBan(ban: ZonePolicy['ban']): { afterViolations: number; ttlMs: number } | null {
+  if (ban === undefined) return null;
+  if (!(Number.isInteger(ban.afterViolations) && ban.afterViolations >= 1 && ban.ttlMs > 0)) {
+    throw new RuleError('ban', 'needs afterViolations >= 1 and ttlMs > 0');
+  }
+  return { afterViolations: ban.afterViolations, ttlMs: ban.ttlMs };
+}
+
+/** Check that a policy compiles, without installing it anywhere. Throws `RuleError`. */
+export function validateZonePolicy(policy: ZonePolicy): void {
+  compileRules(policy.rules ?? []);
+  if (policy.rateLimit !== undefined) parseRateLimit(policy.rateLimit);
+  parseBan(policy.ban);
+}
+
 /**
  * Request filter in front of routing. Decision order for a request:
  * ban list, anomaly score, rules in order, zone rate limit, under attack challenge, allow.
@@ -95,10 +110,7 @@ export class Shield {
     for (const rule of rules) {
       if (rule.throttle !== null) ruleCounters.set(rule.id, new SlidingWindowCounter(rule.throttle.windowMs));
     }
-    const ban = policy.ban ?? null;
-    if (ban !== null && !(Number.isInteger(ban.afterViolations) && ban.afterViolations >= 1 && ban.ttlMs > 0)) {
-      throw new RuleError('ban', 'needs afterViolations >= 1 and ttlMs > 0');
-    }
+    const ban = parseBan(policy.ban);
     this.zones.set(zone, {
       fingerprint,
       underAttack: policy.underAttack === true,
