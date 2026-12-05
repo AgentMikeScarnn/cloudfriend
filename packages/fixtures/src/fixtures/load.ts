@@ -29,6 +29,9 @@ export function listFixtureFiles(dir: string): string[] {
 function importFresh(file: string): unknown {
   const resolved = require.resolve(file);
   delete require.cache[resolved];
+  // A fixture is user supplied CommonJS that has to be re-read after every edit, so it is loaded
+  // through require with its cache entry dropped rather than through a static import.
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
   const loaded: unknown = require(resolved);
   return isRecord(loaded) && loaded.__esModule === true && loaded.default !== undefined ? loaded.default : loaded;
 }

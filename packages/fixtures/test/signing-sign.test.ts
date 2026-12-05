@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { createNonceClock, nonceSeconds } from '@cloudfriend/fixtures';
 import { canonicalString, sign } from '@cloudfriend/fixtures';
 

@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { applyFault, drawFailure, drawLatency } from '@cloudfriend/fixtures';
 import { FaultPolicyError, parseFaultPolicy } from '@cloudfriend/fixtures';
 import { createPrng, hashSeed } from '@cloudfriend/fixtures';

@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import * as path from 'path';
 import { FixtureError } from '@cloudfriend/fixtures';
 import { fileToRoute, resolveFixturePath, routeToSegments } from '@cloudfriend/fixtures';

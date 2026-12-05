@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { lineOf, validateFixture } from '@cloudfriend/fixtures';
 
 const FILE = '/fixtures/default/users/get.js';

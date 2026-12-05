@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { createPrng, hashSeed, prngFromHeader } from '@cloudfriend/fixtures';
 
 const SEED_VALUE = 'run-42';
