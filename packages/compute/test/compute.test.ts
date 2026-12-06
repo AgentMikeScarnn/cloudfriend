@@ -81,10 +81,13 @@ describe('sandbox escape attempts', () => {
       expect(outcome, attempt).toHaveProperty('error');
       expect((outcome as { error: unknown }).error).toBeInstanceOf(ComputeHandlerError);
     }
-    const breakout = await pool.run(`() => ({ body: 'still here' })\n); (function(){ return JSON.stringify({ ok: true, value: { body: typeof process } }) }(`, REQUEST).catch(
-      (error: unknown) => error,
+    // Closing the wrapper early only yields more code inside the same context.
+    const breakout = "() => ({ body: 'still here' })\n); (function () { return JSON.stringify({ ok: true, value: { body: typeof process } }); }(";
+    const body = await pool.run(breakout, REQUEST).then(
+      (response) => response.body,
+      () => 'rejected',
     );
-    if (!(breakout instanceof Error)) expect(breakout.body).not.toBe('object');
+    expect(body).not.toBe('object');
     expect(pool.stats().replaced).toBe(0);
   });
 });

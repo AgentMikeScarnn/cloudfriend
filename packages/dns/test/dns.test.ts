@@ -35,7 +35,7 @@ mail   IN MX 10 mx.example.net.
 @      IN TXT "v=test one" "two"   ; trailing comment
 `;
 
-const cleanups: Array<() => void | Promise<void>> = [];
+const cleanups: Array<() => unknown> = [];
 afterEach(async () => {
   while (cleanups.length > 0) await cleanups.pop()?.();
 });
