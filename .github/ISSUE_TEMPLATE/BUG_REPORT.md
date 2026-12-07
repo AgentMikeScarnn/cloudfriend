@@ -1,35 +1,23 @@
 ---
-
 name: Bug report
-about: File a report when something goes wrong so it can get fixed!
+about: Something in a Cloudfriend package does not behave as documented
 title: 'Bug: '
-
 ---
 
-<!-- NOTE: Each discrete (stand-alone) request should be in its own issue. -->
+**Package**
 
-**How To Reproduce**
+control / edge / shield / friendcheck / pq / dns / compute / fixtures / telemetry
 
-Node: x.x.x
-Webpack: x.x.x
-Mocker Api: x.x.x
+**How to reproduce**
+
+Node version:
+Cloudfriend version or commit:
 
 1. ...
 2. ...
 
-**Expected behavior**
+**Expected behaviour**
 
-<!-- A clear and concise description of what you expected to happen. -->
+**Actual behaviour**
 
-**Actual behavior**
-
-<!-- A clear and concise description of the result you got. -->
-
-**Screenshots**
-
-<!-- If applicable, add screenshots to help explain your problem. -->
-
-**Additional context**
-
-<!-- Add any other context about the problem here. -->
-
+Include the edge log line or the failing request and response when there is one.
