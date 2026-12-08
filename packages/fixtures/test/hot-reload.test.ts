@@ -4,7 +4,7 @@ import type { AddressInfo } from 'net';
 import * as os from 'os';
 import * as path from 'path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { DEFAULT_SERVER_CONFIG, createOriginApp } from '@cloudfriend/fixtures';
+import { DEFAULT_SERVER_CONFIG, createOriginApp, loadFixtureSet } from '@cloudfriend/fixtures';
 import type { OriginAdapter } from '@cloudfriend/fixtures';
 
 function writeFixture(root: string, route: string, body: string): void {
@@ -69,5 +69,22 @@ describe('hot reload over a live listener', () => {
     const response = await fetch(`${base}/greeting`);
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({ version: 'v1' });
+  });
+});
+
+describe('bundled sample origin', () => {
+  it('loads every fixture without a validation problem', () => {
+    const loaded = loadFixtureSet(path.join(__dirname, '..', 'sample'));
+    expect(loaded.problems).toEqual([]);
+    expect(loaded.set.scenarios).toEqual(['default', 'degraded']);
+    expect(loaded.set.fixtures.map((fixture) => `${fixture.method} ${fixture.route}`).sort()).toEqual([
+      'get /',
+      'get /',
+      'get /admin',
+      'get /api/users/:id',
+      'get /limited',
+      'get /slow',
+      'post /echo',
+    ]);
   });
 });
